@@ -1,5 +1,8 @@
 # promptbench
 
+[![CI](https://github.com/rfc1180/promptbench/actions/workflows/ci.yml/badge.svg)](https://github.com/rfc1180/promptbench/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 Zero-dependency CLI for running repeatable prompt evaluations and latency benchmarks against **xAI Grok** (`grok-code-fast-1`, `grok-4`) and any OpenAI-compatible API.
 
 ## Features
@@ -13,7 +16,7 @@ Zero-dependency CLI for running repeatable prompt evaluations and latency benchm
 ## Quick Start
 
 ```bash
-pip install -e .
+pip install git+https://github.com/rfc1180/promptbench.git
 
 # Dry-run with deterministic mock responses
 promptbench examples/suite.json --models grok-code-fast-1,grok-4 --mock
