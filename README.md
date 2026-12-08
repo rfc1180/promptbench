@@ -16,6 +16,10 @@ Zero-dependency CLI for running repeatable prompt evaluations and latency benchm
 ## Quick Start
 
 ```bash
+# Try instantly without installing (requires uv)
+uvx --from git+https://github.com/rfc1180/promptbench.git promptbench --help
+
+# Or install permanently
 pip install git+https://github.com/rfc1180/promptbench.git
 
 # Dry-run with deterministic mock responses
@@ -32,6 +36,11 @@ promptbench examples/suite.json --models grok-code-fast-1,grok-4
 | --- | --- | --- | ---: | --- |
 | `grok-code-fast-1` | `json-extract` | **PASS** | 412.4 | — |
 | `grok-4` | `json-extract` | **PASS** | 890.1 | — |
+
+## Related
+
+- [patchlens](https://github.com/rfc1180/patchlens) — local & Grok-powered git diff reviewer
+- [tokencut](https://github.com/rfc1180/tokencut) — codebase LLM token-weight & context budget profiler
 
 ## License
 
