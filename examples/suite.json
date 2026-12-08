@@ -1,0 +1,18 @@
+{
+  "cases": [
+    {
+      "id": "json-extract",
+      "system": "Return ONLY valid JSON.",
+      "prompt": "Extract language and license from: 'Written in Python under MIT license.'",
+      "expect_json": true,
+      "contains": ["Python", "MIT"],
+      "max_chars": 300
+    },
+    {
+      "id": "concise-sql",
+      "prompt": "Write a SQL query to count active users grouped by country.",
+      "contains": ["SELECT", "GROUP BY"],
+      "not_contains": ["DROP TABLE"]
+    }
+  ]
+}

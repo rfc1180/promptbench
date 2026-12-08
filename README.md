@@ -1,0 +1,35 @@
+# promptbench
+
+Zero-dependency CLI for running repeatable prompt evaluations and latency benchmarks against **xAI Grok** (`grok-code-fast-1`, `grok-4`) and any OpenAI-compatible API.
+
+## Features
+
+- **Zero dependencies** — pure Python stdlib (`urllib`, `json`, `re`, `argparse`).
+- **Multi-model matrix** — compare multiple models side by side (`--models grok-code-fast-1,grok-4`).
+- **Practical assertions** — `contains`, `not_contains`, `regex`, `expect_json`, and `max_chars`.
+- **Offline `--mock` mode** — validate suite syntax and CI pipelines with zero API spend.
+- **Markdown & JSON reports** — ready for PR comments or automated regression gates.
+
+## Quick Start
+
+```bash
+pip install -e .
+
+# Dry-run with deterministic mock responses
+promptbench examples/suite.json --models grok-code-fast-1,grok-4 --mock
+
+# Live eval against xAI Grok API
+export XAI_API_KEY="xai-..."
+promptbench examples/suite.json --models grok-code-fast-1,grok-4
+```
+
+## Example Output
+
+| Model | Case | Status | Latency (ms) | Notes |
+| --- | --- | --- | ---: | --- |
+| `grok-code-fast-1` | `json-extract` | **PASS** | 412.4 | — |
+| `grok-4` | `json-extract` | **PASS** | 890.1 | — |
+
+## License
+
+MIT

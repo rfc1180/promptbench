@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "promptbench"
+version = "0.1.0"
+description = "Zero-dependency prompt eval and latency benchmark runner for xAI Grok and OpenAI-compatible APIs"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [{name = "rfc1180", email = "249310609+rfc1180@users.noreply.github.com"}]
+keywords = ["llm", "eval", "benchmark", "grok", "xai", "prompts", "cli"]
+
+[project.scripts]
+promptbench = "promptbench.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/rfc1180/promptbench"
+Repository = "https://github.com/rfc1180/promptbench"
+
+[tool.setuptools.packages.find]
+where = ["src"]
